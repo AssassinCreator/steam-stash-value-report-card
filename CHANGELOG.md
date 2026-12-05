@@ -8,6 +8,15 @@ A maintenance release.
 
 - Report card PDF export keeps the theme colors.
 
+## 1.1.0 — 05 December 2026
+
+A maintenance release.
+
+### Fixes
+
+- Price refresh keeps the manual overrides you typed
+- Report card export renders on Windows 10 without Edge
+
 ## 1.0.0 · 2026-11-02
 
 - Card values survive a Steam outage mid-refresh.
