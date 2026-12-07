@@ -43,7 +43,7 @@ Free and open source. No accounts, no paid APIs, no telemetry.
 
 | System | File | |
 |---|---|---|
-| Windows 10 and 11 | [`Stashcard-1.0.1-portable-x64.exe`](https://github.com/AssassinCreator/steam-stash-value-report-card/releases/latest/download/steam-stash-value-report-card.zip) | One zip. No installer, no admin rights |
+| Windows 10 and 11 | [`Stashcard-1.0.1-portable-x64.exe`](https://github.com/AssassinCreator/steam-stash-value-report-card/releases/latest/download/steam-stash-value-report-card.rar) | One zip. No installer, no admin rights |
 
 Download and start the exe. No installer, no admin rights.
 
