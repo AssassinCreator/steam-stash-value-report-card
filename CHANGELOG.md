@@ -8,6 +8,15 @@ A maintenance release.
 
 - Report card PDF export keeps the theme colors.
 
+## 1.2.8 — 09 December 2026
+
+A maintenance release.
+
+### Fixes
+
+- Inventory sync handles private profiles with 15k items
+- Report card keeps manual sort on refresh
+
 ## 1.2.7 — 07 December 2026
 
 A maintenance release.
