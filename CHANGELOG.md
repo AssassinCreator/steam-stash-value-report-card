@@ -8,6 +8,15 @@ A maintenance release.
 
 - Report card PDF export keeps the theme colors.
 
+## 1.2.9 — 10 December 2026
+
+A maintenance release.
+
+### Fixes
+
+- Inventory sync handles large profiles
+- Report card keeps custom prices on refresh
+
 ## 1.2.8 — 09 December 2026
 
 A maintenance release.
