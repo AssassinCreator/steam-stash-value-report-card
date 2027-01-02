@@ -11,10 +11,11 @@ jobs:
   test:
     env:
       PYTHONIOENCODING: utf-8
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [windows-latest, ubuntu-latest]
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
@@ -29,8 +30,6 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -q
-        env:
-          ALLOW_UNSUPPORTED_OS: "1"
 
       - name: Demo render (offline)
         shell: bash

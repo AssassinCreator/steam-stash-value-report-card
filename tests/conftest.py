@@ -1,7 +1,4 @@
 import json
-import os
-
-os.environ.setdefault("ALLOW_UNSUPPORTED_OS", "1")
 
 import httpx
 import pytest
