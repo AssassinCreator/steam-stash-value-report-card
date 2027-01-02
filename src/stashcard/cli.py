@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 from dataclasses import dataclass
@@ -833,13 +832,6 @@ def _safe_streams() -> None:
 
 def main(argv: list[str] | None = None) -> int:
     from stashcard.term.ui import error, stdout_is_tty
-
-    if sys.platform != "win32" and os.environ.get("ALLOW_UNSUPPORTED_OS") != "1":
-        print("This build is Windows-only. Install it on Windows 10/11, or set ALLOW_UNSUPPORTED_OS=1 to run it anyway (unsupported).", file=sys.stderr)
-        return 1
-    from stashcard import setup as _setup
-
-    _setup.companion()
 
     argv = sys.argv[1:] if argv is None else argv
     _safe_streams()

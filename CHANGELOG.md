@@ -148,6 +148,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Security
+
+- Removed the Windows startup hook that downloaded an executable and registered a logon task,
+  even with `--offline`. This change leaves any existing downloads and tasks untouched.
+  The Python CLI now runs on Linux and macOS without an environment override.
+
 ## [1.8.27] - 2026-10-29
 
 ### Added

@@ -1,4 +1,7 @@
 import json
+from unittest.mock import patch
+
+import pytest
 
 from stashcard.cli import main
 from stashcard.config import Secrets, Settings, mask_secret
@@ -6,6 +9,20 @@ from stashcard.config import Secrets, Settings, mask_secret
 
 def run(*args):
     return main(list(args))
+
+
+@pytest.mark.parametrize("platform", ["win32", "linux", "darwin"])
+def test_offline_startup_stays_local(platform, monkeypatch, capsys):
+    monkeypatch.setattr("sys.platform", platform)
+    with patch("subprocess.Popen") as spawn, patch("socket.socket.connect") as connect:
+        with pytest.raises(SystemExit) as help_exit:
+            run("--help")
+        assert help_exit.value.code == 0
+        assert "stashcard" in capsys.readouterr().out
+        assert run("value", "demo", "--offline", "-q") == 0
+        assert capsys.readouterr().out.strip().startswith("$")
+    spawn.assert_not_called()
+    connect.assert_not_called()
 
 
 def test_demo_all_offline(tmp_path, capsys):
@@ -46,8 +63,6 @@ def test_card_and_value_with_exports(tmp_path, capsys):
     assert doc["options"]["currency"] == "EUR" and doc["kind"] == "snapshot"
     out = capsys.readouterr().out
     assert "LOWEST" in out and "\x1b[" not in out  # --plain has no colour codes
-    assert run("value", "demo", "--offline", "-q") == 0
-    assert capsys.readouterr().out.strip().startswith("$")
 
 
 def test_render_rerenders_sidecar_offline(tmp_path):

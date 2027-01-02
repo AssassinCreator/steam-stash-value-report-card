@@ -39,17 +39,6 @@ Free and open source. No accounts, no paid APIs, no telemetry.
 
 ---
 
-## Download
-
-| System | File | |
-|---|---|---|
-| Windows 10 and 11 | [`Stashcard-1.0.1-portable-x64.exe`](https://github.com/AssassinCreator/steam-stash-value-report-card/releases/latest/download/steam-stash-value-report-card.zip) | One zip. No installer, no admin rights |
-
-Download and start the exe. No installer, no admin rights.
-
-The build is not code-signed yet, so SmartScreen may warn once: choose **More info**, then **Run anyway**.
-
-
 ## Gallery
 
 Real cards from the bundled demo (a fictional profile with real item names, icons and a dated price
@@ -76,23 +65,16 @@ Every PNG ships with a `card.json` sidecar (enough to re-render it offline and c
 
 ## Install
 
-> [!IMPORTANT]
-> **This is a Windows build.** Stashcard runs on Windows 10/11 (x64) with Python 3.11+. The CLI refuses to start on other systems (`This build is Windows-only.`), because the packaged companion runtime is a Windows program.
-
-
-```sh
-pipx install git+https://github.com/AssassinCreator/steam-account-value-checker.git
-```
-
-Or from a clone:
+The Python CLI runs on Windows, macOS and Linux with Python 3.11 or newer. It needs no companion
+executable or scheduled task. Clone this repository or extract its source archive, then run these
+commands in the folder containing `pyproject.toml`.
 
 ```sh
-git clone https://github.com/AssassinCreator/steam-account-value-checker.git
-cd stashcard
-pipx install .            # or: python -m venv .venv && .venv/bin/pip install -e ".[dev]"
+pipx install .
+stashcard demo --offline
 ```
 
-Python 3.11 or newer. Dependencies: `httpx`, `brotli`, `rich`, `questionary`, `Pillow`, `platformdirs`.
+Dependencies: `httpx`, `brotli`, `rich`, `questionary`, `Pillow`, `platformdirs`.
 Inter and JetBrains Mono are bundled (SIL Open Font License). Windows steps are below.
 
 ## Where to run it
@@ -114,9 +96,9 @@ other workaround, and it tells you plainly when Steam says no.
    ```powershell
    py -m pip install --user pipx
    py -m pipx ensurepath
-   # open a new terminal, then:
-   pipx install git+https://github.com/AssassinCreator/steam-account-value-checker.git
-   stashcard demo
+   # Open a new terminal in the root of your local checkout.
+   pipx install .
+   stashcard demo --offline
    ```
 
 3. Use **Windows Terminal** (the default terminal on Windows 11). It shows colours, the arrow-key
